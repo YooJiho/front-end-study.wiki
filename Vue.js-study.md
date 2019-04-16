@@ -115,4 +115,58 @@ export {
 }
 ~~~
 
+## this
+- this는 기본적으로 전역을 가르킴.
+- 새로운 인스턴트를 생성한 곳에서의 this는 해당 생성자 함수를 가르킴.
+- 비동기 처리에 대한 this는 undefined를 가르키지만 화살표 함수를 쓴다면(=>) 동일하게 인스턴스를 가르킬 수 있음.
+
+~~~js
+function sub(a,b) {
+  console.log(this); // 전역을 가르킴
+  return a+b;
+}
+
+function Vue(el) {
+  console.log(this); // 생성자 함수를 가르킴
+  this.el = el;
+}
+new Vue('#app');
+
+function()
+.then(response => console.log(this)) // 생성자 함수를 가르킴
+.catch(error => console.log(error));
+~~~
+
+## 자바스크립트 비동기 처리
+
+###Callback
+
+~~~js
+function fetchData() {
+  // 1
+  var result = [];
+  // 3
+  $.ajax({
+    url : '',
+    success : function(data) {
+      result = data;
+    }
+  })
+  // 2
+  console.log(result);
+}
+//자바스크립트의 특성상 데이터 요청 후 바로 다음 코드를 실행함.
+~~~
+
+### Promise
+- 콜백지옥에서 벗어나기 위한 방법.
+~~~js
+
+~~~
+
+
+
+
+
+
 
